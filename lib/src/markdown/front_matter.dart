@@ -5,6 +5,7 @@ library;
 
 /// Result of front matter extraction.
 class FrontMatterResult {
+  /// Creates an extraction result.
   const FrontMatterResult({this.frontMatter, required this.content});
 
   /// The YAML front matter content (without delimiters), or null if none.
@@ -45,7 +46,7 @@ FrontMatterResult extractFrontMatter(String input) {
   }
 
   // Find the closing ---
-  int endIndex = -1;
+  var endIndex = -1;
   for (var i = 1; i < lines.length; i++) {
     if (lines[i].trim() == '---') {
       endIndex = i;

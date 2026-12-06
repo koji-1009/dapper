@@ -78,8 +78,8 @@ void main() {
     ExitCode runQuietly(List<String> args) {
       final result = IOOverrides.runZoned(
         () => const DapperCli().run(args),
-        stdout: () => _NullStdout(),
-        stderr: () => _NullStdout(),
+        stdout: _NullStdout.new,
+        stderr: _NullStdout.new,
       );
       return result;
     }
@@ -377,7 +377,7 @@ ul_style: dash
       final result = IOOverrides.runZoned(
         () => const DapperCli().run(args),
         stdout: () => _StringBufferStdout(buffer),
-        stderr: () => _NullStdout(),
+        stderr: _NullStdout.new,
       );
       return (result, buffer.toString());
     }
@@ -638,8 +638,8 @@ void _testWithMockFileSystem() {
     ExitCode runWithMock(List<String> args, FileSystem fs) {
       return IOOverrides.runZoned(
         () => DapperCli(fileSystem: fs).run(args),
-        stdout: () => _NullStdout(),
-        stderr: () => _NullStdout(),
+        stdout: _NullStdout.new,
+        stderr: _NullStdout.new,
       );
     }
 

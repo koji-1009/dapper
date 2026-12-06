@@ -3,15 +3,17 @@
 /// Converts a markdown AST back to formatted markdown text.
 library;
 
+import 'package:dapper/src/markdown/normalizer.dart';
+import 'package:dapper/src/options.dart';
+import 'package:dapper/src/utils/text_utils.dart';
 import 'package:markdown/markdown.dart' as md;
-
-import '../options.dart';
-import '../utils/text_utils.dart';
-import 'normalizer.dart';
 
 /// Prints a markdown AST node to formatted string.
 class MarkdownPrinter {
+  /// Creates a printer that formats according to [options].
   MarkdownPrinter(this.options);
+
+  /// The formatting options to apply.
   final FormatOptions options;
   final StringBuffer _buffer = StringBuffer();
   int _currentIndent = 0;
@@ -188,7 +190,7 @@ class MarkdownPrinter {
         children.first is md.Element &&
         (children.first as md.Element).tag == 'input';
 
-    String prefix = '';
+    var prefix = '';
     if (hasCheckbox) {
       final inputElement = children.first as md.Element;
       final isChecked = inputElement.attributes['checked'] == 'true';
@@ -322,7 +324,7 @@ class MarkdownPrinter {
     _ensureBlankLine();
 
     final codeElement = element.children?.firstOrNull;
-    String code = '';
+    var code = '';
     String? language;
 
     if (codeElement is md.Element && codeElement.tag == 'code') {

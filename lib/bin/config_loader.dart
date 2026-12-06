@@ -3,12 +3,12 @@ library;
 
 import 'dart:io';
 
+import 'package:dapper/src/options.dart';
 import 'package:yaml/yaml.dart';
-
-import '../src/options.dart';
 
 /// Loads format options from configuration files.
 class ConfigLoader {
+  /// Creates a configuration loader.
   const ConfigLoader();
 
   /// Loads options from `dapper.yaml` or `analysis_options.yaml`.

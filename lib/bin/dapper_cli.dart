@@ -2,21 +2,21 @@
 library;
 
 import 'dart:convert';
-import 'dart:io' hide File, Directory, FileSystemEntity;
+import 'dart:io';
 
 import 'package:args/args.dart';
+import 'package:dapper/bin/config_loader.dart';
+import 'package:dapper/bin/exit_code.dart';
+import 'package:dapper/bin/file_system.dart';
+import 'package:dapper/bin/ignore_rules.dart';
+import 'package:dapper/bin/output_mode.dart';
+import 'package:dapper/bin/process_result.dart';
+import 'package:dapper/src/markdown/markdown_formatter.dart';
+import 'package:dapper/src/options.dart';
+import 'package:dapper/src/utils/path_utils.dart';
+import 'package:dapper/src/version.dart';
+import 'package:dapper/src/yaml/yaml_formatter.dart';
 import 'package:stack_trace/stack_trace.dart';
-
-import '../src/markdown/markdown_formatter.dart';
-import '../src/options.dart';
-import '../src/version.dart';
-import '../src/yaml/yaml_formatter.dart';
-import 'config_loader.dart';
-import 'exit_code.dart';
-import 'file_system.dart';
-import 'ignore_rules.dart';
-import 'output_mode.dart';
-import 'process_result.dart';
 
 /// Runs the Dapper CLI.
 ///

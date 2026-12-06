@@ -20,7 +20,7 @@ void main() {
 
     test('sets exitCode to 0 on success', () {
       // Suppress stdout to keep test output clean
-      IOOverrides.runZoned(() => run(['--help']), stdout: () => _NullStdout());
+      IOOverrides.runZoned(() => run(['--help']), stdout: _NullStdout.new);
       expect(exitCode, 0);
     });
 
@@ -29,8 +29,8 @@ void main() {
       runZonedGuarded(() {
         IOOverrides.runZoned(
           () => run(['nonexistent_file']),
-          stdout: () => _NullStdout(),
-          stderr: () => _NullStdout(),
+          stdout: _NullStdout.new,
+          stderr: _NullStdout.new,
         );
       }, (error, stack) {});
       expect(exitCode, 65);
@@ -44,7 +44,7 @@ void main() {
       runZonedGuarded(() {
         IOOverrides.runZoned(
           () => run(['throwing'], cli: mockCli),
-          stdout: () => _NullStdout(),
+          stdout: _NullStdout.new,
           stderr: () => _NullStdout(buffer: err),
         );
       }, (error, stack) {});
@@ -61,7 +61,7 @@ void main() {
         runZonedGuarded(() {
           IOOverrides.runZoned(
             () => run(['throwing', flag], cli: mockCli),
-            stdout: () => _NullStdout(),
+            stdout: _NullStdout.new,
             stderr: () => _NullStdout(buffer: err),
           );
         }, (error, stack) {});
@@ -83,7 +83,7 @@ void main() {
         IOOverrides.runZoned(
           () => run(['--help']),
           stdout: () => _NullStdout(done: done),
-          stderr: () => _NullStdout(),
+          stderr: _NullStdout.new,
         );
       }, (error, stack) => errors.add(error));
       await pumpEventQueue();

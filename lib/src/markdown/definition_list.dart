@@ -17,14 +17,22 @@ final _orderedListPattern = RegExp(r'^\d+\.');
 
 /// Represents a definition list.
 class DefinitionList {
+  /// Creates a definition list from [items].
   const DefinitionList(this.items);
+
+  /// The terms and their definitions, in document order.
   final List<DefinitionItem> items;
 }
 
 /// Represents a single term with its definitions.
 class DefinitionItem {
+  /// Creates an item for [term] with its [definitions].
   const DefinitionItem(this.term, this.definitions);
+
+  /// The term being defined.
   final String term;
+
+  /// The definitions of [term], in document order.
   final List<String> definitions;
 }
 
@@ -36,13 +44,19 @@ sealed class DocumentSegment {
 
 /// A segment containing regular markdown content.
 class MarkdownSegment extends DocumentSegment {
+  /// Creates a segment holding markdown [content].
   const MarkdownSegment(this.content);
+
+  /// The raw markdown text of this segment.
   final String content;
 }
 
 /// A segment containing a definition list.
 class DefinitionListSegment extends DocumentSegment {
+  /// Creates a segment holding [definitionList].
   const DefinitionListSegment(this.definitionList);
+
+  /// The definition list parsed from this segment.
   final DefinitionList definitionList;
 }
 

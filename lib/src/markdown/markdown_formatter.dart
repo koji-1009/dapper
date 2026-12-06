@@ -3,13 +3,12 @@
 /// The main entry point for formatting Markdown documents.
 library;
 
+import 'package:dapper/src/markdown/ast_printer.dart';
+import 'package:dapper/src/markdown/definition_list.dart';
+import 'package:dapper/src/markdown/front_matter.dart';
+import 'package:dapper/src/options.dart';
+import 'package:dapper/src/utils/text_utils.dart';
 import 'package:markdown/markdown.dart' as md;
-
-import '../options.dart';
-import '../utils/text_utils.dart';
-import 'ast_printer.dart';
-import 'definition_list.dart';
-import 'front_matter.dart';
 
 /// Formats a Markdown document according to the specified options.
 ///

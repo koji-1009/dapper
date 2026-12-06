@@ -10,7 +10,6 @@
 /// ```
 library;
 
-export 'src/markdown/markdown_formatter.dart'
-    show MarkdownFormatter, formatMarkdown;
+export 'src/markdown/markdown_formatter.dart';
 export 'src/options.dart';
-export 'src/yaml/yaml_formatter.dart' show YamlFormatter, formatYaml;
+export 'src/yaml/yaml_formatter.dart';

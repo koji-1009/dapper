@@ -3,10 +3,9 @@
 /// Formats YAML documents with consistent indentation and style.
 library;
 
+import 'package:dapper/src/options.dart';
+import 'package:dapper/src/utils/text_utils.dart';
 import 'package:yaml/yaml.dart';
-
-import '../options.dart';
-import '../utils/text_utils.dart';
 
 // Cached regular expression for numeric detection.
 final _numPattern = RegExp(r'^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$');
@@ -196,7 +195,7 @@ class _YamlPrinter {
       );
 
       _positionMapKey(isFirst: i == 0, inline: inline);
-      _write('${keyNode.toString()}:');
+      _write('$keyNode:');
       _lastOffset = keyNode.span.end.offset;
 
       final inlineValue = _isInlineMapValue(valueNode);

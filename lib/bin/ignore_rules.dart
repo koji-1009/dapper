@@ -3,6 +3,7 @@ library;
 
 import 'dart:io';
 
+import 'package:dapper/src/utils/path_utils.dart';
 import 'package:glob/glob.dart';
 
 /// A single gitignore-style pattern with metadata.
@@ -183,9 +184,4 @@ class IgnoreRules {
       {..._negations, ...other._negations},
     );
   }
-}
-
-/// Extracts the basename from a file path.
-String basename(String path) {
-  return Uri.file(path).pathSegments.lastWhere((s) => s.isNotEmpty);
 }

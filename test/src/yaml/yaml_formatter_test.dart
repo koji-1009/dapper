@@ -407,12 +407,12 @@ key:
 jobs:
 
   test:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
 ''';
       const expected = '''
 jobs:
   test:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
 ''';
       expect(formatYaml(input), expected);
     });
